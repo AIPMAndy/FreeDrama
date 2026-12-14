@@ -1,0 +1,45 @@
+{
+  "verified": "2026-12-14",
+  "sources": [
+    [
+      "Anthropic · Claude Opus 5.5 · 2026-09-22",
+      "https://www.anthropic.com/claude-opus-5-5",
+      "长程写作、推理、编码与多工具工作；API 按量计费。不是直接视频生成服务。"
+    ],
+    [
+      "OpenAI · GPT-6.3 Astra · 2026-12-11",
+      "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra",
+      "Codex 工程实现、测试及音视频理解。具体输入支持取决于使用入口。"
+    ],
+    [
+      "火山方舟 · Seedance 2.5 / Flash",
+      "https://docs.volcengine.com/docs/ark/seedance-2-5?lang=zh",
+      "支持最长30秒生成及多模态参考；开通条件、输入组合和计费以账号后台为准。"
+    ],
+    [
+      "Runway · Gen-4.5",
+      "https://help.runwayml.com/hc/en-us/articles/46974685288467-Creating-with-Gen-4-5",
+      "图生视频、文生视频、2–10秒镜头；先固定参考图，再描述动作。"
+    ],
+    [
+      "Google Cloud · Veo 3.1",
+      "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate?hl=en",
+      "参考图、首尾帧、延长和声音等因具体版本而异；核对地区与配额。"
+    ],
+    [
+      "广电总局 · 微短剧发展管理办法",
+      "https://www.nrta.gov.cn/art/2026/7/31/art_113_73785.html",
+      "2026-09-01 生效，第34条要求 AI 生成制作微短剧按规定在每集明显位置标识。"
+    ],
+    [
+      "抖音创作者服务平台",
+      "https://creator.douyin.com/",
+      "以账号、资质、平台审核及真实合同核实发行与结算。"
+    ],
+    [
+      "短剧合作入口",
+      "https://creator.shortdramas.com/",
+      "登录核对合作路径，不能承诺分账或普通上传即获收益。"
+    ]
+  ]
+}

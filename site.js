@@ -1,0 +1,1 @@
+'use strict';document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const s=b.dataset.copy;try{await navigator.clipboard.writeText(s);document.querySelector('#notice').textContent='已复制：'+s}catch{window.prompt('请手动复制',s)}}));

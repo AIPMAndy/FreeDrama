@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+- Redesigned public landing page, responsive design and accessible navigation.
+- Preserved prior production workspace at studio.html, with same local storage key.
+- Added Claude Opus 5.5 and Codex GPT-6.3 Astra prompt lab, spend gate, actual cash per usable second and model benchmark CSV.
+- Added Chinese PDF, source guide, reproducible generator, sitemap, and optional Pages deployment workflow. No live Pages or paid generation claims.
+- Updated AI micro-drama disclosure guidance with NRTA Order 16, effective 2026-09-01.
+
 ## 0.2.1
 - Added a local FFmpeg rough-cut CLI (720p portrait, landscape, square), with timeline/path validation, audio normalization and no-overwrite protection.
 - Verified two synthetic input clips with different frame rates/audio and three rejection cases locally; output H.264/AAC 720×1280, 3.021333 seconds for a 3-second timeline.

@@ -1,0 +1,11 @@
+const test=require('node:test'),assert=require('node:assert/strict'),W=require('../workflow-core.js');
+test('sample total',()=>assert.equal(W.budget({shots:6,attempts:2,unit:3,other:20,hours:2,rate:50,cap:60}).total,156));
+test('estimated over cap',()=>assert.ok(W.budget({shots:6,attempts:2,unit:3,other:20,cap:50}).stop));
+test('partial actual already at cap',()=>assert.ok(W.budget({actual:50,actualOther:'',cap:50}).stop));
+test('unknown not zero',()=>assert.equal(W.budget({actual:'',actualOther:0,usable:5}).perUsableSecond,null));
+test('actual cost per accepted second',()=>assert.equal(W.budget({actual:10,actualOther:5,usable:5,cap:20}).perUsableSecond,3));
+test('true zero',()=>assert.equal(W.budget({actual:0,actualOther:0,usable:5,cap:10}).perUsableSecond,0));
+test('no usable seconds',()=>assert.equal(W.budget({actual:10,actualOther:0,usable:0}).perUsableSecond,null));
+test('input clamp',()=>{assert.equal(W.plan({ratio:'invalid',attempts:-4,shots:999}).ratio,'9:16');assert.equal(W.plan({shots:999}).shots,50)});
+test('prompts reflect brief and ffprobe',()=>{assert.ok(W.prompts({title:'测试'}).claude.includes('测试'));assert.ok(W.prompts({title:'测试'}).codex.includes('ffprobe'))});
+test('CSV evidence fields',()=>assert.ok(W.csvTemplate().includes('验收可用秒')));

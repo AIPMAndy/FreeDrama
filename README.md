@@ -1,5 +1,15 @@
 # FreeDrama · AI 短剧生产工作台
 
+[![Open source](https://img.shields.io/badge/license-MIT-green)](LICENSE) · [首页](https://aipmandy.github.io/FreeDrama/)（Pages 启用后） · [双模型实战](workflow.html) · [中文 PDF 手册](docs/manual.pdf) · [在线手册](guide.html)
+
+## v0.3.0 / 2026-12-14
+
+- 全新 Apple-inspired 极简品牌首页；原工作台迁移至 `studio.html`，保持原本地存储键。
+- Claude Opus 5.5 编剧导演与 Codex GPT-6.3 Astra 技术制片双模型实战实验室：动态提示词、Markdown 导出、现金预算闸门、实际可用秒成本和同题 CSV 对照模板。
+- 官方资料核验、中文 PDF 与在线手册。视频模型须自行调用，未接入付费 API。
+- [Pages 设置](https://github.com/AIPMAndy/FreeDrama/settings/pages)：选择 GitHub Actions 作为发布源，再运行 Deploy static site。亦可选择 main / (root) 分支发布。网站启用前链接不保证可访问。
+- `node docs/build-pdf.cjs` 可再生仓库版 PDF；`node --test tests/*.test.js` 回归测试。
+
 **Local-first, open-source AI micro-drama production workspace.**  From story and character continuity to shot prompts, episode archive, actual generation costs, editing manifest and quality gates.
 
 面向剪辑师、短剧创作者和小型工作室。免费、无账号、无 API Key、无第三方依赖。项目和剧集库保存在浏览器中；素材仅记录本地文件路径，不上传。
@@ -12,7 +22,7 @@ cd FreeDrama
 python3 -m http.server 8000
 ```
 
-打开 http://localhost:8000/ 或直接打开 index.html。建议 HTTP 服务以获得稳定的浏览器存储和剪贴板体验。GitHub Pages 可选择 main 分支根目录发布；仓库创建不等于网站已部署。
+打开 http://localhost:8000/ 进入首页，或直接打开 studio.html 使用旧版生产台。建议 HTTP 服务以获得稳定的浏览器存储和剪贴板体验。GitHub Pages 可选择 main 分支根目录发布；仓库创建不等于网站已部署。
 
 ## v0.2：从提示词到真实生产
 
