@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+- Added event-replayed shot production queue, dependency gates, retry limits and integer-cent budget reservation/settlement.
+- Added human QC rejection/rework, approved timeline export, local backup and Agent handoff, read-only CLI.
+- Added responsive production console, links and seven-page manual.
+
+
 ## 0.3.0
 - Redesigned public landing page, responsive design and accessible navigation.
 - Preserved prior production workspace at studio.html, with same local storage key.

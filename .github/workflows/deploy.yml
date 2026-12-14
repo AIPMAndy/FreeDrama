@@ -23,7 +23,7 @@ jobs:
       - name: Stage public website
         run: |
           mkdir -p _site/docs
-          cp index.html studio.html workflow.html guide.html *.css *.js icon.svg cover.svg sitemap.xml robots.txt .nojekyll _site/
+          cp index.html studio.html workflow.html guide.html queue.html *.css *.js icon.svg cover.svg sitemap.xml robots.txt .nojekyll _site/
           cp docs/manual.pdf _site/docs/
       - uses: actions/upload-pages-artifact@v3
         with:

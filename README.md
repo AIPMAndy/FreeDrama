@@ -2,6 +2,14 @@
 
 [![Open source](https://img.shields.io/badge/license-MIT-green)](LICENSE) · [首页](https://aipmandy.github.io/FreeDrama/)（Pages 启用后） · [双模型实战](workflow.html) · [中文 PDF 手册](docs/manual.pdf) · [在线手册](guide.html)
 
+## v0.4.0 / Production control
+
+- [生产队列](queue.html)：读取已保存工作台项目或项目 JSON，冻结 1–100 镜，按关键帧 → 视频 → 人工质检依赖推进。
+- 现金预算以分记账；任务启动预留、结果结算实际生成费；失败不退费。实际超预算后停止新的生成任务，仍可完成免费人工质检。人工成本单独核算。
+- 质检拒绝只返工视频；超重试上限停止。队列本地保存、事件重放、备份恢复、导出 Claude/Codex 交接包；全部通过后导出 `freedrama-timeline/1` 交给 `tools/render.py`。
+- `node tools/queue-cli.cjs inspect queue.json` 或 `handoff queue.json next.json` / `timeline queue.json reviewed.json`（不覆盖已存在文件）。CLI 只读队列，不调用模型。用户填写证据不等于审计，不自动投稿。
+- 七章 PDF 手册与网站同步。
+
 ## v0.3.0 / 2026-12-14
 
 - 全新 Apple-inspired 极简品牌首页；原工作台迁移至 `studio.html`，保持原本地存储键。
