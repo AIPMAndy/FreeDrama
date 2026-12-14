@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+- Added a local FFmpeg rough-cut CLI (720p portrait, landscape, square), with timeline/path validation, audio normalization and no-overwrite protection.
+- Verified two synthetic input clips with different frame rates/audio and three rejection cases locally; output H.264/AAC 720×1280, 3.021333 seconds for a 3-second timeline.
+
 ## 0.2.0
 - Added local episode snapshots, next-episode creation, library backup and restore.
 - Added studio settings, separate image/video prompts, series/voice/review/publishing prompts.
