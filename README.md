@@ -1,52 +1,68 @@
-# FreeDrama · AI 短剧工作台
+# FreeDrama · AI 短剧生产工作台
 
-**A free, open-source, local-first production workspace for AI micro-dramas.**
+**Local-first, open-source AI micro-drama production workspace.**  From story and character continuity to shot prompts, episode archive, actual generation costs, editing manifest and quality gates.
 
-面向剪辑师、短剧导演、个人创作者与小型工作室：从原创故事、角色一致性、逐镜头提示词，到字幕导出、制作成本与发行自审。
+面向剪辑师、短剧创作者和小型工作室。免费、无账号、无 API Key、无第三方依赖。项目和剧集库保存在浏览器中；素材仅记录本地文件路径，不上传。
 
-## 立即使用
+## 快速开始 / Quick start
 
-下载代码后直接打开 `index.html`，或者在目录执行 `python3 -m http.server 8000`，访问 `http://localhost:8000`。无依赖安装，无账号、无 API Key。支持 GitHub Pages 静态托管。
+```sh
+git clone https://github.com/AIPMAndy/FreeDrama.git
+cd FreeDrama
+python3 -m http.server 8000
+```
 
-## 工作流
+打开 http://localhost:8000/ 或直接打开 index.html。建议 HTTP 服务以获得稳定的浏览器存储和剪贴板体验。GitHub Pages 可选择 main 分支根目录发布；仓库创建不等于网站已部署。
 
-1. 编辑故事、角色圣经、受众、画风、开场与结尾。
-2. 复制编剧提示词到你自己的 AI，要求返回 JSON；导入或手工编辑分镜。
-3. 逐镜复制生成提示词，在获得授权的图像/视频工具中先出关键帧，再生成视频；保留模型、参考图、版本和失败记录。
-4. 完成镜头后更新状态，导出 CSV 分镜、Markdown 指令包与 SRT 初稿，在剪辑软件完成音画同步。
-5. 输入整季实际或假设成本，计算盈亏；核对平台准入、版权、备案、内容标识与合同条款后再发行。
+## v0.2：从提示词到真实生产
 
-## 已实现
+| Module | 实际功能 |
+| --- | --- |
+| Series | 全季设定、画幅、目标集时长、声音规范、授权记录，最多 30 条本地剧集归档，整库备份与恢复 |
+| Writer | 原创故事、人物圣经、AI 编剧 JSON 提示词、手工分镜 |
+| Director | 逐镜头独立关键帧/图生视频提示词、运镜、台词、时长、生成状态 |
+| Ledger | 每镜素材路径、模型版本、seed、尝试次数、实际生成费（未知与零分开）、失败原因、人工质检 |
+| Quality | 文本规则预审、分镜时长偏差、台词速度、文件记录和授权提醒 |
+| Delivery | JSON 项目、SRT 字幕初稿、CSV 分镜、完整生产清单、Markdown 指令、通用时间轴 JSON |
+| Economics | 预计现金/人工成本、净收入情景、回本条件与已记录真实生成费用分开 |
+| Distribution | 红果/抖音合作线索、发行自审与合规提醒 |
 
-- 本地编辑、保存、JSON 导入导出；内置原创教学样片《最后一封信》
-- 分镜增删、上移、镜头状态与进度统计；逐镜提示词生成
-- CSV / Markdown / SRT 导出；可编辑整季成本与回本情景计算
-- 红果/抖音发行自审清单、规则参考、移动端响应式布局
+## 真实工作流
 
-## 平台与合规
+1. 设置全季故事弧、人物和声音连续性。先试制 1 集，而非直接生产整季。
+2. 复制编剧提示词到已授权 AI 工具，审核并导入 JSON；逐镜生成关键帧、确认后做图生视频。
+3. 将每个镜头的实际视频、音频文件名和生成成本登记到台账；记录失败原因，人工核对后验收。
+4. 导出字幕、生产清单与时间轴，在剪辑软件完成同步、合成与最终审核。时间轴 JSON 是 FreeDrama 自有格式，不是 NLE 原生工程。
+5. 归档当前集、新建下一集。定期导出项目和全库备份；清理站点数据会丢失本地数据。
 
-短剧创作者中心 `https://creator.shortdramas.com/` 为公开报道中的红果/抖音短剧合作线索，实际资格、合同、备案及流程以登录后台为准。抖音创作者服务平台 `https://creator.douyin.com/` 不等于短剧审核或自动收益资格。
+## 平台和收益边界
 
-抖音内容标识规则（2026-05-11 修订）：https://trust.douyin.com/article/7151778480801102 。使用 AI 生成内容需按平台适用规则声明；虚构演绎、素材授权和实际发行要求同样需核实。切勿上传未授权作品、未经授权的真人肖像/声音或删除生成内容标识。
+本项目不是红果或抖音官方产品。不自动调用生成模型、投稿、支付、分账或获取平台收益。红果/抖音短剧合作入口及平台规则以当前官方后台、实际合同为准。按适用规则完成素材权利、AI 内容标识、备案与发行审核，不承诺通过审核或获得收入。预算参数为假设，已记录费用不是全部成本。
 
-本工具不提供视频生成、自动投稿、支付或分账 API，不是平台官方产品，不保证审核或收入。成本默认值为教学假设，不是平台或模型报价。SRT 基于镜头时长，需人工与实际配音对齐。项目保存在当前浏览器，清理站点数据会丢失，请定期导出 JSON；没有跨设备同步。
+- https://creator.shortdramas.com/ （短剧合作线索，须自行核实准入）
+- https://creator.douyin.com/ （抖音创作者服务）
+- https://trust.douyin.com/ （抖音平台规则）
 
-## 验证
+## Test
 
-`node --test tests/core.test.js`（Node 18+）；`node --check app.js`。
+```sh
+node --test tests/*.test.js
+node --check app.js
+node --check studio.js
+```
+
+Node 18+；零 npm 依赖。v0.1 的项目 JSON 继续支持；新增字段兼容旧格式。浏览器本地存储不等于跨设备同步。
 
 ## Roadmap
 
-- [ ] 可选 BYOK 模型适配器与可控生成队列（不在浏览器暴露密钥）
-- [ ] 角色参考图、素材清单、重试/费用记录
-- [ ] 剪辑工程文件导出与自动合成预览
-- [ ] 单集真实数据复盘、版本对照与团队协作
+- [ ] 可配置的 BYOK 视频模型适配器（密钥在本地服务端，不写入网页或仓库）
+- [ ] 本地合成与真实模型任务队列
+- [ ] 多集故事连续性校验、实测成本与收益复盘
+- [ ] 字幕和编辑器原生工程适配
 
-## License
+MIT 许可仅适用于源代码。生成素材、第三方模型和平台服务适用各自权利与条款。
 
-MIT for source code; third-party assets and generated media remain subject to their own rights and terms.
-
-星觉科技 · AI 酋长 Andy
+**星觉科技 · AI 酋长 Andy**
 - 个人官网：https://metaver.vip/
 - 公司官网：https://www.a6no1.cn/
 - 微信：AIPMAndy

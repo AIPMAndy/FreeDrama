@@ -1,0 +1,16 @@
+const test=require('node:test');const assert=require('node:assert/strict');const D=require('../core.js'),S=require('../studio-core.js');
+const p=()=>S.extend({},D.example());
+test('v1 project import preserves shots and adds defaults',()=>{const a=D.example(),b=S.extend(a,D.normalize(a));assert.equal(b.shots.length,a.shots.length);assert.equal(b.studio.ratio,'9:16');assert.equal(b.shots[0].meta.spend,null)});
+test('v2 metadata roundtrip',()=>{const a=p();a.studio.ratio='16:9';a.shots[0].meta={video:'shot01.mp4',attempts:3,spend:2.5,qc:true};const raw=JSON.parse(JSON.stringify(a)),b=S.extend(raw,D.normalize(raw));assert.equal(b.studio.ratio,'16:9');assert.equal(b.shots[0].meta.video,'shot01.mp4');assert.equal(b.shots[0].meta.spend,2.5);assert.equal(b.shots[0].meta.qc,true)});
+test('known actual expense differs from unknown',()=>{const a=p();a.shots[0].meta={attempts:3,spend:0};a.shots[1].meta={attempts:2,spend:null};const m=S.stats(a);assert.equal(m.attempts,5);assert.equal(m.spend,0);assert.equal(m.missingCost,1)});
+test('actual accepted cost',()=>{const a=p();a.shots[0].status='done';a.shots[0].meta={attempts:2,spend:8};assert.equal(S.stats(a).perAccepted,8)});
+test('nonfinite and invalid inputs safe',()=>{assert.equal(S.meta({attempts:'Infinity',spend:'Infinity'}).attempts,0);assert.equal(S.meta({spend:'Infinity'}).spend,null);assert.equal(S.meta({attempts:-5}).attempts,0)});
+test('timeline is contiguous and stores media paths',()=>{const a=p();a.shots[0].meta.video='assets/001.mp4';const t=S.timeline(a);assert.equal(t.shots[0].startMs,0);assert.equal(t.shots[0].video,'assets/001.mp4');for(let i=1;i<t.shots.length;i++)assert.equal(t.shots[i].startMs,t.shots[i-1].endMs)});
+test('CSV protects formula prefixes and quotes',()=>{assert.equal(S.csvCell(' =1+1'),"\"' =1+1\"");assert.equal(S.csvCell('a"b'),'"a""b"');assert.ok(S.manifest(p()).includes('实际生成费'))});
+test('audit flags missing evidence',()=>{const a=p();a.shots[0].visual='';a.shots[0].status='done';a.shots[0].meta={attempts:1};const r=S.audit(a);assert.ok(r.some(x=>x.level==='error'&&x.shot===1));assert.ok(r.some(x=>x.message.includes('费用')))});
+test('prompt respects ratio',()=>{const a=p();a.studio.ratio='16:9';assert.ok(S.visualPrompt(a,a.shots[0],0,'video').includes('16:9'))});
+test('duplicate archive rejected',()=>assert.throws(()=>S.library([{id:'a',project:p()},{id:'a',project:p()}],D.normalize)));
+test('archive validates size',()=>assert.throws(()=>S.library(Array(31).fill({}),D.normalize)));
+test('budget legacy arithmetic',()=>{const b=D.budget({episodes:2,seconds:10,shotSeconds:5,attempts:2,perClip:3,other:4,hours:2,hourRate:5,receipts:50,rpm:5});assert.equal(b.attempts,8);assert.equal(b.total,38);assert.equal(b.profit,12);assert.equal(b.breakEvenViews,7600)});
+test('SRT legacy timing',()=>{const s=D.srt([{sec:2,line:'hello'},{sec:3,line:''},{sec:1,line:'again'}]);assert.ok(s.includes('00:00:05,000 --> 00:00:06,000'))});
+test('invalid imported shots rejected',()=>assert.throws(()=>D.normalize({shots:[]})));
