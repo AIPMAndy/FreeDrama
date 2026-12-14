@@ -146,32 +146,34 @@ const pages=[
   }
 ];
 function makePDF(pages){
-  // ASCII-only PDF using the standard Simplified Chinese CID font. No binary escapes.
   const objects=[null],add=s=>(objects.push(s),objects.length-1),hex=s=>Array.from(String(s)).map(c=>{const n=c.codePointAt(0);return n<=65535?n.toString(16).padStart(4,"0"):"003f"}).join("").toUpperCase();
   const root=add(""),pg=add(""),f1=add("<< /Type /Font /Subtype /Type0 /BaseFont /STSong-Light /Encoding /UniGB-UCS2-H /DescendantFonts [4 0 R] >>");
   add("<< /Type /Font /Subtype /CIDFontType0 /BaseFont /STSong-Light /CIDSystemInfo << /Registry (Adobe) /Ordering (GB1) /Supplement 0 >> /FontDescriptor 5 0 R /DW 1000 >>");
   add("<< /Type /FontDescriptor /FontName /STSong-Light /Flags 6 /FontBBox [-25 -254 1000 880] /ItalicAngle 0 /Ascent 880 /Descent -120 /CapHeight 880 /StemV 90 >>");
-  const f2=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"),ids=[];
-  const wrap=(s,w)=>String(s).split("\n").flatMap(line=>{let rows=[],t="",n=0;for(const c of line){const cw=c.charCodeAt(0)<128?.64:1;if(n+cw>w&&t){rows.push(t);t="";n=0}t+=c;n+=cw}rows.push(t);return rows});
+  const f2=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"),f3=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"),ids=[];
+  const clean=s=>String(s).replace(/·/g," / ").replace(/→/g," > ");
+  const literal=s=>"("+s.replace(/[()\\]/g,"\\$&")+")";
+  const w=c=>c.charCodeAt(0)>=128?1:(/[MW@%]/.test(c)?.96:/[ilI.,:;!| ']/.test(c)?.32:.66);
+  const wrap=(s,max)=>clean(s).split("\n").flatMap(line=>{let rows=[],t="",n=0;for(const c of line){const cw=w(c);if(n+cw>max&&t){rows.push(t);t="";n=0}t+=c;n+=cw}rows.push(t);return rows});
   for(const p of pages){
     let stream="q 0.969 0.973 0.957 rg 0 0 595 842 re f Q\nq 0.075 0.161 0.133 rg 0 680 595 162 re f Q\n";
-    const txt=(s,x,y,size,color="0.11 0.16 0.15",font="F1")=>{stream+=`${color} rg BT /${font} ${size} Tf 1 0 0 1 ${x} ${y} Tm ${font==="F1"?"<"+hex(s)+">":"("+String(s).replace(/[()\\]/g,"\\$&")+")"} Tj ET\n`};
-    txt("FREEDRAMA  /  FIELD GUIDE  /  2026.12",42,807,10,"0.76 0.87 0.77","F2");
-    txt(`${p.n} / ${p.k}`,42,778,10,"0.76 0.87 0.77","F2");
-    txt(p.title,42,738,25,"1 1 1");
-    for(const [i,line] of wrap(p.lead,43).entries())txt(line,42,708-i*17,12,"0.87 0.92 0.87");
-    let y=650;
+    const txt=(s,x,y,size,color="0.11 0.16 0.15",bold=false)=>{let runs=clean(s).match(/[\x20-\x7e]+|[^\x20-\x7e]+/g)||[];stream+=`${color} rg BT 1 0 0 1 ${x} ${y} Tm `;for(const r of runs){const ascii=/^[\x20-\x7e]+$/.test(r);stream+=`/${ascii?(bold?"F2":"F3"):"F1"} ${size} Tf ${ascii?literal(r):"<"+hex(r)+">"} Tj `}stream+="ET\n"};
+    txt("FREEDRAMA  /  FIELD GUIDE  /  2026.12",42,807,10,"0.76 0.87 0.77",true);
+    txt(`${p.n} / ${p.k}`,42,778,10,"0.76 0.87 0.77",true);
+    txt(p.title,42,738,25,"1 1 1",true);
+    for(const [i,line] of wrap(p.lead,41).entries())txt(line,42,708-i*17,12,"0.87 0.92 0.87");
+    let y=645;
     for(const [h,b] of p.blocks){
-      stream+=`0.67 0.34 0.2 rg 42 ${y-3} 4 14 re f\n`;txt(h,54,y,15,"0.08 0.28 0.21");y-=23;
-      for(const line of wrap(b,43)){txt(line,42,y,11.3);y-=18}
-      y-=18;
+      stream+=`0.67 0.34 0.2 rg 42 ${y-3} 4 17 re f\n`;txt(h,54,y,17,"0.08 0.28 0.21",true);y-=29;
+      for(const line of wrap(b,36)){txt(line,42,y,13.2);y-=22}
+      y-=26;
     }
     if(y<75)throw Error("Manual overflow "+p.n+" y="+y);
     stream+="0.77 0.81 0.77 RG 42 64 m 553 64 l S\n";
-    txt("星觉科技 · AI 酋长 Andy  |  微信 AIPMAndy",42,45,10,"0.24 0.35 0.31");
-    txt("metaver.vip  /  www.a6no1.cn",42,28,10,"0.24 0.35 0.31","F2");
-    txt(p.n+" / "+String(pages.length).padStart(2,"0"),514,28,10,"0.24 0.35 0.31","F2");
-    const c=add(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);ids.push(add(`<< /Type /Page /Parent ${pg} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${c} 0 R >>`));
+    txt("星觉科技 / AI 酋长 Andy  |  微信 AIPMAndy",42,45,10,"0.24 0.35 0.31");
+    txt("metaver.vip  /  www.a6no1.cn",42,28,10,"0.24 0.35 0.31",true);
+    txt(p.n+" / "+String(pages.length).padStart(2,"0"),514,28,10,"0.24 0.35 0.31",true);
+    const c=add(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);ids.push(add(`<< /Type /Page /Parent ${pg} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R /F3 ${f3} 0 R >> >> /Contents ${c} 0 R >>`));
   }
   objects[root]=`<< /Type /Catalog /Pages ${pg} 0 R >>`;
   objects[pg]=`<< /Type /Pages /Count ${ids.length} /Kids [${ids.map(id=>id+" 0 R").join(" ")}] >>`;
