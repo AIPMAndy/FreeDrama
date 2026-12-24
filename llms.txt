@@ -1,0 +1,13 @@
+# FreeDrama
+
+> 免费开源的 AI 短剧制作工作台。编剧和剪辑师可以整理角色、分镜与字幕，记录每一镜的生成成本和人工质检结果。项目保存在浏览器本地，换设备前请导出备份。
+
+## 页面索引
+
+- [FreeDrama | 免费开源 AI 短剧生产工作台](https://aipmandy.github.io/FreeDrama/) 免费开源 AI 短剧工作台，从剧本、角色与分镜规划，到逐镜预算、视频质检和剪辑交接。提供可在浏览器中使用的制作台、生产队列和中文手册。
+- [FreeDrama Studio — 短剧生产工作台](https://aipmandy.github.io/FreeDrama/studio.html) FreeDrama 免费开源 AI 短剧工作台：原创剧本、角色一致性、分镜提示词、字幕、成本测算及发布自审。
+- [双模型实战 | FreeDrama](https://aipmandy.github.io/FreeDrama/workflow.html) Claude Opus 5.5 编剧、Codex GPT-6.3 Astra 工程制片，动态提示词与短剧样片预算闸门。
+- [AI 短剧实操手册 | FreeDrama](https://aipmandy.github.io/FreeDrama/guide.html) Claude Opus 5.5 与 Codex GPT-6.3 Astra 的短剧协作实操，最新官方资料及发行边界。
+- [生产控制台 | FreeDrama](https://aipmandy.github.io/FreeDrama/queue.html) 逐镜管理关键帧、视频、人工质检、真实费用与 Claude Codex 交接。
+- [中文 PDF 手册](https://aipmandy.github.io/FreeDrama/docs/manual.pdf) 离线阅读。
+- [源码与本地渲染说明](https://github.com/AIPMAndy/FreeDrama) 查看 MIT 许可和使用要求。
