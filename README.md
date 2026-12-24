@@ -1,10 +1,12 @@
 # FreeDrama · AI 短剧生产工作台
 
-[![Open source](https://img.shields.io/badge/license-MIT-green)](LICENSE) · [首页](https://aipmandy.github.io/FreeDrama/)（Pages 启用后） · [双模型实战](workflow.html) · [中文 PDF 手册](docs/manual.pdf) · [在线手册](guide.html)
+[![Open source](https://img.shields.io/badge/license-MIT-green)](LICENSE) · [官网](https://aipmandy.github.io/FreeDrama/) · [打开制作台](https://aipmandy.github.io/FreeDrama/studio.html) · [双模型实战](https://aipmandy.github.io/FreeDrama/workflow.html) · [中文 PDF 手册](https://aipmandy.github.io/FreeDrama/docs/manual.pdf) · [在线手册](https://aipmandy.github.io/FreeDrama/guide.html)
+
+维护者可查看[双模型实战源码](workflow.html)、[手册源码](guide.html)、[生产队列源码](queue.html)和[仓库版 PDF](docs/manual.pdf)。
 
 ## v0.4.0 / Production control
 
-- [生产队列](queue.html)：读取已保存工作台项目或项目 JSON，冻结 1–100 镜，按关键帧 → 视频 → 人工质检依赖推进。
+- [生产队列](https://aipmandy.github.io/FreeDrama/queue.html)：读取已保存工作台项目或项目 JSON，冻结 1–100 镜，按关键帧 → 视频 → 人工质检依赖推进。
 - 现金预算以分记账；任务启动预留、结果结算实际生成费；失败不退费。实际超预算后停止新的生成任务，仍可完成免费人工质检。人工成本单独核算。
 - 质检拒绝只返工视频；超重试上限停止。队列本地保存、事件重放、备份恢复、导出 Claude/Codex 交接包；全部通过后导出 `freedrama-timeline/1` 交给 `tools/render.py`。
 - `node tools/queue-cli.cjs inspect queue.json` 或 `handoff queue.json next.json` / `timeline queue.json reviewed.json`（不覆盖已存在文件）。CLI 只读队列，不调用模型。用户填写证据不等于审计，不自动投稿。
@@ -15,7 +17,7 @@
 - 全新 Apple-inspired 极简品牌首页；原工作台迁移至 `studio.html`，保持原本地存储键。
 - Claude Opus 5.5 编剧导演与 Codex GPT-6.3 Astra 技术制片双模型实战实验室：动态提示词、Markdown 导出、现金预算闸门、实际可用秒成本和同题 CSV 对照模板。
 - 官方资料核验、中文 PDF 与在线手册。视频模型须自行调用，未接入付费 API。
-- [Pages 设置](https://github.com/AIPMAndy/FreeDrama/settings/pages)：选择 GitHub Actions 作为发布源，再运行 Deploy static site。亦可选择 main / (root) 分支发布。网站启用前链接不保证可访问。
+- 自行部署时，在自己的仓库中打开 Settings → Pages，选择 GitHub Actions 作为发布源，再运行 Deploy static site。亦可选择 main / (root) 分支发布。
 - `node docs/build-pdf.cjs` 可再生仓库版 PDF；`node --test tests/*.test.js` 回归测试。
 
 **Local-first, open-source AI micro-drama production workspace.**  From story and character continuity to shot prompts, episode archive, actual generation costs, editing manifest and quality gates.
