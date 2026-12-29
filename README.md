@@ -93,7 +93,7 @@ Node 18+；零 npm 依赖。v0.1 的项目 JSON 继续支持；新增字段兼�
 
 MIT 许可仅适用于源代码。生成素材、第三方模型和平台服务适用各自权利与条款。
 
-**星觉科技 · AI 酋长 Andy**
+**星觉科技 · AI酋长Andy**
 - 个人官网：https://metaver.vip/
 - 公司官网：https://www.a6no1.cn/
 - 微信：AIPMAndy
