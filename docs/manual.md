@@ -124,7 +124,7 @@ GitHub：github.com/AIPMAndy/FreeDrama
 网站：aipmandy.github.io/FreeDrama/（需启用 Pages）
 双模型实验室：workflow.html；制作台：studio.html
 
-### 星觉科技 · AI 酋长 Andy
+### 星觉科技 · AI酋长Andy
 
 微信：AIPMAndy
 个人官网：https://metaver.vip/
