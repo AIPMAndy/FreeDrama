@@ -2,12 +2,64 @@
 
 > 免费开源的 AI 短剧制作工作台。编剧和剪辑师可以整理角色、分镜与字幕，记录每一镜的生成成本和人工质检结果。项目保存在浏览器本地，换设备前请导出备份。
 
+
+## [30 秒竖屏短剧，第一版分镜怎么排？](https://aipmandy.github.io/FreeDrama/#sample-plan)
+
+可以把一个场景拆成 6 镜，每镜暂定 5 秒，合计 30 秒。按镜头核对节奏，再到制作台细化人物、画面和台词。这里给出的是分镜示例，视频素材需要另行制作。
+
+例子《末班车》用 9:16 画幅。六个画面依次是空站台、捡到车票、核对日期、车灯亮起、车门打开、座位上放着同一张票。
+
+### 只读复核
+
+逐项检查镜头时长均为正数，求和后与目标秒数比较。按顺序列出镜号、画面和时长。缺值或合计不符就标出差额或缺项，不创建批次。
+
+双模型实战页可规划 1 至 50 镜，生产队列接收包含 1 至 100 镜的项目。超出上限先分批，缺时长先补齐。只有全片逐镜通过人工质检，才能导出审定时间轴。
+
+对照样片手册检查约束，在制作台整理项目。切换设备前先导出备份。
+
+- [样片手册](https://aipmandy.github.io/FreeDrama/guide.html#sample-spec)
+- [样片设定](https://aipmandy.github.io/FreeDrama/workflow.html#shots)
+- [制作台](https://aipmandy.github.io/FreeDrama/studio.html)
+- [生产队列](https://aipmandy.github.io/FreeDrama/queue.html#batch-input)
+
+以下 JSON 是离线核对样例，无需登录或提交。仅读取上面的公开原文。
+
+~~~json
+{
+  "page": "https://aipmandy.github.io/FreeDrama/#sample-plan",
+  "read_only": true,
+  "input": {
+    "seconds": 30,
+    "ratio": "9:16",
+    "shot_seconds": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ]
+  },
+  "expected": {
+    "shots": 6,
+    "seconds": 30,
+    "stage": "分镜草案"
+  },
+  "sources": [
+    "https://aipmandy.github.io/FreeDrama/guide.html#sample-spec",
+    "https://aipmandy.github.io/FreeDrama/workflow.html#shots",
+    "https://aipmandy.github.io/FreeDrama/studio.html",
+    "https://aipmandy.github.io/FreeDrama/queue.html#batch-input"
+  ]
+}
+~~~
+
 ## 页面索引
 
-- [FreeDrama | 免费开源 AI 短剧生产工作台](https://aipmandy.github.io/FreeDrama/) 免费开源 AI 短剧工作台，从剧本、角色与分镜规划，到逐镜预算、视频质检和剪辑交接。提供可在浏览器中使用的制作台、生产队列和中文手册。
-- [FreeDrama Studio — 短剧生产工作台](https://aipmandy.github.io/FreeDrama/studio.html) FreeDrama 免费开源 AI 短剧工作台：原创剧本、角色一致性、分镜提示词、字幕、成本测算及发布自审。
-- [双模型实战 | FreeDrama](https://aipmandy.github.io/FreeDrama/workflow.html) Claude Opus 5.5 编剧、Codex GPT-6.3 Astra 工程制片，动态提示词与短剧样片预算闸门。
-- [AI 短剧实操手册 | FreeDrama](https://aipmandy.github.io/FreeDrama/guide.html) Claude Opus 5.5 与 Codex GPT-6.3 Astra 的短剧协作实操，最新官方资料及发行边界。
-- [生产控制台 | FreeDrama](https://aipmandy.github.io/FreeDrama/queue.html) 逐镜管理关键帧、视频、人工质检、真实费用与 Claude Codex 交接。
+- [FreeDrama｜AI 短剧分镜、制作预算与逐镜质检](https://aipmandy.github.io/FreeDrama/) 从 30 秒样片开始，拆分竖屏分镜、核算预算、跟进逐镜质检。FreeDrama 在当前浏览器保存项目，视频素材需另行制作。
+- [FreeDrama 制作台｜剧本、分镜与项目备份](https://aipmandy.github.io/FreeDrama/studio.html) 在浏览器整理角色、剧本与分镜，记录素材和成本。可导入或导出项目 JSON，换设备前请先备份。
+- [FreeDrama 双模型实战｜样片设定与预算测算](https://aipmandy.github.io/FreeDrama/workflow.html) 按片名、故事、时长和镜数准备两套协作指令，估算样片预算。页面不会自动调用外部模型。
+- [FreeDrama 实操手册｜30 秒样片与制作流程](https://aipmandy.github.io/FreeDrama/guide.html) 用一个场景规划约 30 秒的竖屏样片，检查人物与道具连续性，再按镜头管理生成、质检和交接。
+- [FreeDrama 生产队列｜逐镜任务与人工质检](https://aipmandy.github.io/FreeDrama/queue.html) 从制作台或项目 JSON 建立 1 至 100 镜的生产批次，按关键帧、视频、人工质检跟进每一镜。
 - [中文 PDF 手册](https://aipmandy.github.io/FreeDrama/docs/manual.pdf) 离线阅读。
 - [源码与本地渲染说明](https://github.com/AIPMAndy/FreeDrama) 查看 MIT 许可和使用要求。
