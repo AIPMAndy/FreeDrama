@@ -63,3 +63,8 @@
 - [FreeDrama 生产队列｜逐镜任务与人工质检](https://aipmandy.github.io/FreeDrama/queue.html) 从制作台或项目 JSON 建立 1 至 100 镜的生产批次，按关键帧、视频、人工质检跟进每一镜。
 - [中文 PDF 手册](https://aipmandy.github.io/FreeDrama/docs/manual.pdf) 离线阅读。
 - [源码与本地渲染说明](https://github.com/AIPMAndy/FreeDrama) 查看 MIT 许可和使用要求。
+
+## 机器可读资源 / Machine-readable
+
+- [全站目录 catalog.json](https://aipmandy.github.io/catalog.json)：全部开源手册与免费工具入口（名称、用途、链接）。
+- [AI 使用指南 AGENTS.md](https://aipmandy.github.io/AGENTS.md)：给 AI Agent 的事实、用法与引用规则。
